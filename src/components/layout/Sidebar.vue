@@ -13,9 +13,9 @@
 					<img src="/icons/orbital.svg" />
 					<span>Status</span>
 				</router-link>
-				<router-link class="clipped-bottom-right" to="/pilots">
-					<img src="/icons/pilot.svg" />
-					<span>Pilots</span>
+				<router-link class="clipped-bottom-right" to="/npcs">
+					<img src="/icons/npc.svg" />
+					<span>NPCs</span>
 				</router-link>
 				<router-link class="clipped-bottom-right" to="/events">
 					<img src="/icons/events.svg" />

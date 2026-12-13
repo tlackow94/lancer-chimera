@@ -1,0 +1,10 @@
+Ishani Kade
+The Original Lord of Last Light
+
+https://i.pinimg.com/1200x/65/91/e5/6591e51dd714f9eaba6eda66e5e14005.jpg
+
+There are some who turn to piracy out of necessity, conscription, or otherwise. Ishani is none of these, the man was simply too ornery to be tolerable in polite society. A petty man in charge of a petty kingdom, Ishani rose to prominence as the ruler of a planet that lost communication with the wider galaxy during the SecCom revolution days. He grew fat from his pride as he forced every citizen underneath him to swear fealty to him and suffer injustice after injustice as Ishani grew in power. There was nothing that could sate his desires. When a Union DoJ Liberator carrier showed up on his doorstep to free the people from his tyranny, Ishani saw it as the first real test. In the ensuing conflict, there was not a depth that Ishani would no stoop to in order to hold onto his power. It was only when Union forces breached his palace walls did he finally admit defeat. Escaping with the last remaining members of his forces, Ishani swore vengeance upon Union for what they took from him.
+
+Since then, he has spent years building up his powerbase by absorbing lesser pirate crews under his iron will. Eventually, he desired a kingdom for himself once again. Finding a remote unoccupied moon was enough to reestablish his fiefdom and it was not long until he was back to his old ways. But even pirates have their limits and Ishani's cruelty was too much even for them. A bloody coup happened, pitting Ishani's loyalists against those who couldn't stand him anymore. The rebellious forces were enough to force him to leave, however Ishani would exact one last ounce of flesh and levelled his domain to the ground. 
+
+The members of the coup built the destroyed remains back into what Last Light is today, but the phantom of Ishani continues to loom.

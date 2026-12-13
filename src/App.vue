@@ -5,7 +5,7 @@
 	</div>
 	<div id="router-view-container">
 		<router-view :animate="animate" :initial-slug="initialSlug" :missions="missions" :events="events"
-			:pilots="pilots" :clocks="clocks" :reserves="reserves" />
+			:pilots="pilots" :npcs="npcs" :clocks="clocks" :reserves="reserves" />
 	</div>
 	<svg style="visibility: hidden; position: absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
 		version="1.1">
@@ -45,6 +45,7 @@ export default {
 			events: [],
 			missions: [],
 			pilots: [],
+			npcs: [],
 			reserves: [],
 			bonds: [],
 		};
@@ -56,6 +57,7 @@ export default {
 		this.importClocks(import.meta.glob("@/assets/clocks/*.json"));
 		this.importReserves(import.meta.glob("@/assets/reserves/*.json"));
 		this.importPilots(import.meta.glob("@/assets/pilots/*.json"));
+		this.importNpcs(import.meta.glob("@/assets/npcs/*.json"));
 	},
 	mounted() {
 		this.$router.push("/status");
@@ -74,14 +76,16 @@ export default {
 			let fileContents = await Promise.all(filePromises);
 			fileContents.forEach(content => {
 				let mission = {};
-				mission["slug"] = content.split("\n")[0];
-				mission["name"] = content.split("\n")[1];
-				mission["status"] = content.split("\n")[2];
-				mission["content"] = content.split("\n").splice(3).join("\n");
+				// Split on Windows (\r\n) or Unix (\n) line endings, and ignore stray spaces
+				const lines = content.split(/\r?\n/);
+				mission["slug"] = (lines[0] || "").trim();
+				mission["name"] = (lines[1] || "").trim();
+				mission["status"] = (lines[2] || "").trim().toLowerCase();
+				mission["content"] = lines.slice(3).join("\n");
 				this.missions = [...this.missions, mission];
 			});
 			this.missions = this.missions.sort(function (a, b) {
-				return b["slug"] - a["slug"];
+				return a["slug"] - b["slug"];
 			})
 		},
 		async importEvents(files) {
@@ -89,11 +93,12 @@ export default {
 			let fileContents = await Promise.all(filePromises);
 			fileContents.forEach(content => {
 				let event = {};
-				event["title"] = content.split("\n")[0];
-				event["location"] = content.split("\n")[1];
-				event["time"] = content.split("\n")[2];
-				event["thumbnail"] = content.split("\n")[3];
-				event["content"] = content.split("\n").splice(4).join("\n");
+				const lines = content.split(/\r?\n/);
+				event["title"] = (lines[0] || "").trim();
+				event["location"] = (lines[1] || "").trim();
+				event["time"] = (lines[2] || "").trim();
+				event["thumbnail"] = (lines[3] || "").trim();
+				event["content"] = lines.slice(4).join("\n");
 				this.events = [...this.events, event];
 			});
 			this.events = this.events.reverse();
@@ -111,6 +116,28 @@ export default {
 			fileContents.forEach(content => {
 				this.reserves = JSON.parse(JSON.stringify(content)).default;
 			});
+		},
+		async importNpcs(files) {
+			// COMP/CON NPC exports. A picture named like the .json file
+			// (public/npcs/<same name>.webp) overrides the COMP/CON portrait.
+			const paths = Object.keys(files);
+			const results = await Promise.all(
+				paths.map(async path => {
+					try {
+						const mod = await files[path]();
+						const data = JSON.parse(JSON.stringify(mod.default || mod));
+						const npc = data && data.data && !data.class ? data.data : data;
+						if (!npc || typeof npc !== "object") return null;
+						const fileBase = path.split("/").pop().replace(/\.json$/i, "");
+						return { ...npc, _fileBase: fileBase, _key: `${fileBase}-${npc.id || ""}` };
+					} catch (e) {
+						console.error(`Could not read NPC file ${path}`, e);
+						return null;
+					}
+				})
+			);
+			const nameOf = n => ((n.name || "").trim() || (n.class && n.class.data && n.class.data.name) || "").toLowerCase();
+			this.npcs = results.filter(Boolean).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 		},
 		async importPilots(files) {
 			let filePromises = Object.keys(files).map(path => files[path]());

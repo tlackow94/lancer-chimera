@@ -5,14 +5,14 @@
   "defaultTitle": "MSMC |",
   "icon": "/faction-logos/msmc.svg",
   "header": {
-    "planet": "Heiligtum-6 'Deep Blue'",
-    "year": "5017u",
-    "system": "Heiligtum",
-    "gate": "Rào Cỏ",
-    "ring": "Annamite",
-    "headerTitle": "The Free Port of Last Light",
+    "planet": "",
+    "year": "",
+    "system": "",
+    "gate": "",
+    "ring": "",
+    "headerTitle": "Chimera",
     "headerSubtitle": "",
-    "subheaderTitle": "A Home for the Homeless, A Voice for the Voiceless",
+    "subheaderTitle": "From the Depths of Hell",
     "subheaderSubtitle": ""
   },
   "pilotSpecialInfo": {}

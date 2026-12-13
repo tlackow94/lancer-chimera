@@ -1,7 +1,7 @@
 import { createMemoryHistory, createWebHistory, createRouter } from "vue-router";
 
 import Status from "@/views/StatusView.vue";
-import Pilots from "@/views/PilotsView.vue";
+import Npcs from "@/views/NpcsView.vue";
 import Events from "@/views/EventsView.vue";
 import Config from "@/assets/info/general-config.json";
 
@@ -19,11 +19,16 @@ const routes = [
 		meta: { title: `${DEFAULT_TITLE} MISSION STATUS` },
 	},
 	{
-		path: "/pilots",
-		name: "Pilots",
-		component: Pilots,
+		path: "/npcs",
+		name: "NPCs",
+		component: Npcs,
 		props: true,
-		meta: { title: `${DEFAULT_TITLE} PILOT ROSTER` },
+		meta: { title: `${DEFAULT_TITLE} NPC DOSSIERS` },
+	},
+	{
+		// old links to the pilot roster go to the NPC page
+		path: "/pilots",
+		redirect: "/npcs",
 	},
 	{
 		path: "/events",

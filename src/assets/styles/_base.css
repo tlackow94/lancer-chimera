@@ -9,7 +9,7 @@
 /*-------------------------------------*/
 :root {
 	/* Primary Colors */
-	--primary-color: #7dbbbb;
+	--primary-color: #CC5500;
 	--secondary-color: #161c1dcc;
 	--highlight-hover: rgba(255, 255, 255, 0.3);
 	--highlight-active: rgba(255, 255, 255, 0.1);
@@ -629,7 +629,7 @@ section .section-header h1 {
 .event .thumbnail {
 	object-fit: cover;
 	width: 100%;
-	height: 150px;
+	height: auto;
 }
 
 .event a {

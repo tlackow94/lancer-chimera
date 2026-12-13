@@ -3,7 +3,7 @@
 		<section id="events" :class="{ animate: animate }" class="section-container">
 			<div class="section-header clipped-medium-backward">
 				<img src="/icons/clockwork.svg" />
-				<h1>BEATS</h1>
+				<h1>Command Group</h1>
 			</div>
 			<div class="section-content-container">
 				<div class="events-list-container">
